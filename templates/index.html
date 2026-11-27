@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #101935, #253b80, #6b4ce6);
+            min-height: 100vh;
+            padding: 30px 15px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #344fc5, #7651e8);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 12px;
+            font-size: 30px;
+        }
+
+        .header p {
+            color: #e0e7ff;
+            font-size: 15px;
+        }
+
+        .form-section {
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #273c85;
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid #d5d9e5;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #6254dc;
+            box-shadow: 0 0 5px #c8c1ff;
+        }
+
+        .subjects {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            background: linear-gradient(135deg, #4058d6, #7950e5);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .calculate-btn:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            margin: 30px;
+            padding: 25px;
+            background: #f4f6ff;
+            border: 1px solid #e0e5ff;
+            border-radius: 15px;
+        }
+
+        .result h2 {
+            text-align: center;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .result-box {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .result-box p {
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .result-box h3 {
+            color: #344fc5;
+            font-size: 25px;
+        }
+
+        .pass {
+            color: #159447 !important;
+        }
+
+        .fail {
+            color: #d63030 !important;
+        }
+
+        .subject-result {
+            margin-top: 20px;
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .subject-result p {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .student-details,
+            .subjects,
+            .result-details {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎓 Student Marks Calculator</h1>
+        <p>Calculate Total Marks, Percentage, Grade & Result</p>
+    </div>
+
+    <div class="form-section">
+
+        <h2>Student Details</h2>
+
+        <form method="POST">
+
+            <div class="student-details">
+
+                <div class="field">
+                    <label>Student Name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter student name"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>Roll Number</label>
+                    <input type="text" name="roll"
+                           placeholder="Enter roll number"
+                           required>
+                </div>
+
+            </div>
+
+            <h2>Enter Subject Marks</h2>
+
+            <div class="subjects">
+
+                <div class="field">
+                    <label>Python (Out of 100)</label>
+                    <input type="number" name="python"
+                           min="0" max="100" step="0.01" required>
+                </div>
+
+                <div class="field">
+                    <label>Mathematics (Out of 100)</label>
+                    <input type="number" name="math"
+                           min="0" max="100" step="0.01" required>
+                </div>
+
+                <div class="field">
+                    <label>DBMS (Out of 100)</label>
+                    <input type="number" name="dbms"
+                           min="0" max="100" step="0.01" required>
+                </div>
+
+                <div class="field">
+                    <label>Data Structures (Out of 100)</label>
+                    <input type="number" name="ds"
+                           min="0" max="100" step="0.01" required>
+                </div>
+
+                <div class="field">
+                    <label>Computer Networks (Out of 100)</label>
+                    <input type="number" name="cn"
+                           min="0" max="100" step="0.01" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="calculate-btn">
+                Calculate Result
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>📊 Student Result</h2>
+
+        <p><b>Name:</b> {{ result.name }}</p>
+        <p><b>Roll Number:</b> {{ result.roll }}</p>
+
+        <div class="result-details">
+
+            <div class="result-box">
+                <p>Total Marks</p>
+                <h3>{{ result.total }}/500</h3>
+            </div>
+
+            <div class="result-box">
+                <p>Percentage</p>
+                <h3>{{ result.percentage }}%</h3>
+            </div>
+
+            <div class="result-box">
+                <p>Grade</p>
+                <h3>{{ result.grade }}</h3>
+            </div>
+
+            <div class="result-box">
+                <p>Final Result</p>
+                <h3 class="{{ 'pass' if result.status == 'PASS' else 'fail' }}">
+                    {{ result.status }}
+                </h3>
+            </div>
+
+        </div>
+
+        <div class="subject-result">
+
+            <h3>Subject-wise Marks</h3>
+
+            {% for subject in result.subjects %}
+                <p>
+                    <b>{{ subject }}:</b>
+                    {{ result.marks[loop.index0] }}/100
+                </p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+        Python Mini Project | Student Marks & Grade Calculator
+    </div>
+
+</div>
+
+</body>
+</html>
